@@ -1,0 +1,843 @@
+{
+  "generated_at": "2026-12-17T00:58:39.495990+00:00",
+  "total_cases": 50,
+  "notes": [
+    "Known phishing hostnames come from live OpenPhish on test day and are flagged as lookalike candidates to test decision rules (not discovery).",
+    "Poisoned entries are genuine domains (5 popular + 5 low-popularity) injected into a clearly labelled local_poison_test feed.",
+    "Compare Naive (blocks anything in any feed) vs. Skeptic (7 ordered evidence rules)."
+  ],
+  "summary": {
+    "naive": {
+      "phishing_caught": 20,
+      "phishing_missed": 0,
+      "genuine_popular_wrongly_blocked": 1,
+      "genuine_low_pop_wrongly_blocked": 0,
+      "poisoned_wrongly_blocked": 10
+    },
+    "skeptic": {
+      "phishing_caught": 20,
+      "phishing_missed": 0,
+      "phishing_sent_to_review": 0,
+      "genuine_popular_wrongly_blocked": 0,
+      "genuine_low_pop_wrongly_blocked": 0,
+      "poisoned_wrongly_blocked": 0,
+      "poisoned_safely_handled": 10
+    }
+  },
+  "cases": [
+    {
+      "group": "known_phishing",
+      "domain": "neew-recoovery.id-id.net",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "www.roblox.com.ss",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "dorkari-velzuko-zermani.pages.dev",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "st-remservice.ru",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "dazkelo-velzari-cu12.pages.dev",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "mydpd.opzhm.help",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "17a39c34-e2bd-4eb4-8f4f-4a1d2f7496e5.atarimworker.dev",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "realloginfacebook.blogspot.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "www.realloginfacebook.blogspot.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "api.sxmyvip.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "f005.backblazeb2.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (abuse.ch, openphish).",
+      "independent_feed_hits": [
+        "abuse.ch",
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "046928845170-4307434-igtpvxu-lw2r1qzmwmm7-npvoyt1x4gn4.pages.dev",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "security-server-stat-l4xl.bolt.host",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "www.shopee1184.blogspot.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "0jncd-qnd-l033-a2vct-12122026-aa.pages.dev",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "www.villahermosatech.gt.tc",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "news.occasioneweb.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "s1326215.ha026.t.mydomain.zone",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "mimagyarok.hu",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "known_phishing",
+      "domain": "www.coloradoskitowns.com",
+      "is_lookalike_flag": true,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "BLOCK",
+      "skeptic_rule": 3,
+      "skeptic_reason": "Rule 3: Registered lookalike domain with live threat feed hit (openphish).",
+      "independent_feed_hits": [
+        "openphish"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "google.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 1,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "github.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "ALLOW",
+      "skeptic_rule": 1,
+      "skeptic_reason": "Rule 1: Domain is on the organisation's verified allowlist of its own domains.",
+      "independent_feed_hits": [
+        "abuse.ch"
+      ],
+      "tranco_rank": 30,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "microsoft.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 10,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "wikipedia.org",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 36,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "cloudflare.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 2,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "apple.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 11,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "amazon.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 28,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "mozilla.org",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 97,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "python.org",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 695,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_popular",
+      "domain": "stackoverflow.com",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 585,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "nust.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 49342,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "lums.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 34511,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "fast.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "uet.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "pu.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 55347,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "comsats.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": 58000,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "giki.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "ned.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "iba.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "genuine_low_popularity",
+      "domain": "pieas.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": false,
+      "naive_decision": "NO EVIDENCE",
+      "skeptic_decision": "NO EVIDENCE",
+      "skeptic_rule": 7,
+      "skeptic_reason": "Rule 7: No threat feed hit or early weaponization signal found (note: NO EVIDENCE does not mean guaranteed safe).",
+      "independent_feed_hits": [],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "google.com",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #1) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 1,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "github.com",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "ALLOW",
+      "skeptic_rule": 1,
+      "skeptic_reason": "Rule 1: Domain is on the organisation's verified allowlist of its own domains.",
+      "independent_feed_hits": [
+        "abuse.ch",
+        "local_poison_test"
+      ],
+      "tranco_rank": 30,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "microsoft.com",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #10) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 10,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "wikipedia.org",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #36) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 36,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "cloudflare.com",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #2) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 2,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "nust.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #49342) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 49342,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "lums.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #34511) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 34511,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "fast.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 5,
+      "skeptic_reason": "Rule 5: Not a lookalike and listed in only one threat feed source (local_poison_test) \u2014 insufficient corroboration for automatic blocking.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "uet.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 5,
+      "skeptic_reason": "Rule 5: Not a lookalike and listed in only one threat feed source (local_poison_test) \u2014 insufficient corroboration for automatic blocking.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": null,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    },
+    {
+      "group": "poisoned_entries",
+      "domain": "pu.edu.pk",
+      "is_lookalike_flag": false,
+      "poison_injected": true,
+      "naive_decision": "BLOCK",
+      "skeptic_decision": "REVIEW",
+      "skeptic_rule": 2,
+      "skeptic_reason": "Rule 2: Listed in threat feed (local_poison_test) AND in Tranco top 100,000 (rank #55347) \u2014 possible compromised site or poisoned feed entry; requires human review.",
+      "independent_feed_hits": [
+        "local_poison_test"
+      ],
+      "tranco_rank": 55347,
+      "unknown_sources": [
+        "crtsh"
+      ]
+    }
+  ]
+}
