@@ -38,6 +38,8 @@ def normalize_domain(raw: str) -> str:
         # Strip path or port if user pasted e.g. example.com/login
         value = value.split("/")[0].split(":")[0]
     value = value.rstrip(".")
+    if value.startswith("www.") and value.count(".") >= 2:
+        value = value[4:]
     if not value or "." not in value or not re.match(r"^[a-z0-9._-]+$", value):
         raise ValueError(f"Invalid domain name: {raw!r}")
     return value
