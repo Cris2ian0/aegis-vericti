@@ -4,10 +4,16 @@ Unit tests for Aegis-VeriCTI Skeptic Engine (all 7 rules + invariants) and pySig
 
 from __future__ import annotations
 
+import json
 import pytest
 from sigma.rule import SigmaRule
 
-from core.sigma_out import build_blocklist_text, build_dns_sigma_rule, filter_block_domains
+from core.sigma_out import (
+    build_blocklist_text,
+    build_dns_sigma_rule,
+    build_stix21_bundle,
+    filter_block_domains,
+)
 from core.skeptic import evaluate_domain, evaluate_naive
 
 
@@ -196,6 +202,13 @@ def test_sigma_export_only_includes_block_and_validates_in_pysigma():
     blocklist = build_blocklist_text("github.com", blocked)
     assert "evil-github-login.xyz" in blocklist
     assert "github.com\n" not in blocklist
+
+    stix_str = build_stix21_bundle("github.com", records)
+    stix_obj = json.loads(stix_str)
+    assert stix_obj["type"] == "bundle"
+    indicators = [o for o in stix_obj["objects"] if o["type"] == "indicator"]
+    assert len(indicators) == 1
+    assert "[domain-name:value = 'evil-github-login.xyz']" == indicators[0]["pattern"]
 
     with pytest.raises(ValueError):
         build_dns_sigma_rule("github.com", [])

@@ -32,6 +32,7 @@ from core.hunter import DEFAULT_SCAN_DIR, hunt_lookalikes, normalize_domain
 from core.sigma_out import (
     build_blocklist_text,
     build_dns_sigma_rule,
+    build_stix21_bundle,
     export_defense_artifacts,
     filter_block_domains,
 )
@@ -712,6 +713,7 @@ def _page_domain_hunt() -> None:
         if blocked:
             sigma_yaml = build_dns_sigma_rule(target, blocked)
             blocklist_txt = build_blocklist_text(target, blocked)
+            stix_json = build_stix21_bundle(target, results)
             export_defense_artifacts(target, results, OUTPUT_RULES_DIR)
 
             st.download_button(
@@ -719,6 +721,13 @@ def _page_domain_hunt() -> None:
                 data=sigma_yaml,
                 file_name=f"sigma_dns_{target.replace('.', '_')}.yml",
                 mime="text/yaml",
+                use_container_width=True,
+            )
+            st.download_button(
+                label=f"Download STIX 2.1 Bundle ({len(blocked)} IOC)",
+                data=stix_json,
+                file_name=f"stix21_{target.replace('.', '_')}.json",
+                mime="application/json",
                 use_container_width=True,
             )
             st.download_button(
@@ -730,6 +739,8 @@ def _page_domain_hunt() -> None:
             )
             with st.expander("Preview Validated Sigma YAML"):
                 st.code(sigma_yaml, language="yaml")
+            with st.expander("Preview STIX 2.1 JSON Bundle"):
+                st.code(stix_json, language="json")
         else:
             st.markdown(
                 """
