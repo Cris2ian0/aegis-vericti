@@ -408,84 +408,159 @@ class LiveFeedsClient:
             }
 
     # ------------------------------------------------------------------
-    # 5. crt.sh Certificate Transparency Logs
+    # 5. Certificate Transparency (crt.sh -> CertSpotter) + RDAP Age Fallback
     # ------------------------------------------------------------------
+    def _check_certspotter(self, host: str) -> dict[str, Any] | None:
+        try:
+            resp = self.session.get(
+                "https://api.certspotter.com/v1/issuances",
+                params={"domain": host, "include_subdomains": "false", "expand": "dns_names"},
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                return None
+            entries = resp.json()
+            if not isinstance(entries, list):
+                return None
+            earliest_dt: datetime | None = None
+            for entry in entries:
+                names = {str(n).strip().lower() for n in (entry.get("dns_names") or [])}
+                if host not in names:
+                    continue
+                raw_ts = entry.get("not_before")
+                if not raw_ts:
+                    continue
+                dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                if earliest_dt is None or dt < earliest_dt:
+                    earliest_dt = dt
+            if earliest_dt is None:
+                return None
+            age_days = (datetime.now(timezone.utc) - earliest_dt).total_seconds() / 86400.0
+            return {
+                "source": "crtsh",
+                "provider": "certspotter",
+                "status": "HIT",
+                "first_seen": earliest_dt.isoformat(),
+                "age_days": round(age_days, 2),
+                "recent_under_14d": age_days < 14.0,
+                "detail": f"First certificate seen {age_days:.1f} days ago via CertSpotter ({earliest_dt.date()})",
+            }
+        except Exception:
+            return None
+
+    def _check_rdap_registration(self, host: str) -> dict[str, Any] | None:
+        try:
+            resp = self.session.get(f"https://rdap.org/domain/{host}", timeout=10)
+            if resp.status_code != 200:
+                return None
+            data = resp.json()
+            for ev in data.get("events") or []:
+                if ev.get("eventAction") == "registration" and ev.get("eventDate"):
+                    dt = datetime.fromisoformat(str(ev["eventDate"]).replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    age_days = (datetime.now(timezone.utc) - dt).total_seconds() / 86400.0
+                    return {
+                        "source": "crtsh",
+                        "provider": "rdap",
+                        "status": "HIT",
+                        "first_seen": dt.isoformat(),
+                        "age_days": round(age_days, 2),
+                        "recent_under_14d": age_days < 14.0,
+                        "detail": f"Domain registered {age_days:.1f} days ago via ICANN RDAP ({dt.date()})",
+                    }
+            return None
+        except Exception:
+            return None
+
     def check_crtsh(self, hostname: str, ttl_seconds: int = 24 * 3600) -> dict[str, Any]:
         host = _extract_hostname(hostname) or hostname.lower()
         cached = self._crtsh_cache.get(host)
         if cached and (time.time() - cached.get("_ts", 0) < ttl_seconds):
             return {k: v for k, v in cached.items() if k != "_ts"}
 
-        try:
-            resp = self.session.get(
-                CRTSH_API,
-                params={"q": host, "output": "json"},
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            entries = resp.json()
-            if not isinstance(entries, list):
-                raise ValueError("Non-list response from crt.sh")
-
-            earliest_dt: datetime | None = None
-            for entry in entries:
-                names = set()
-                cn = str(entry.get("common_name") or "").strip().lower()
-                if cn:
-                    names.add(cn)
-                for line in str(entry.get("name_value") or "").splitlines():
-                    line = line.strip().lower()
-                    if line:
-                        names.add(line)
-
-                if host not in names:
+        last_err = ""
+        for attempt in range(2):
+            try:
+                resp = self.session.get(
+                    CRTSH_API,
+                    params={"q": host, "output": "json"},
+                    timeout=min(self.timeout, 12),
+                )
+                if resp.status_code in (502, 503, 429) and attempt == 0:
+                    time.sleep(1.0)
                     continue
+                resp.raise_for_status()
+                entries = resp.json()
+                if not isinstance(entries, list):
+                    raise ValueError("Non-list response from crt.sh")
 
-                raw_ts = entry.get("entry_timestamp") or entry.get("not_before")
-                if not raw_ts:
-                    continue
-                try:
-                    dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
-                    if dt.tzinfo is None:
-                        dt = dt.replace(tzinfo=timezone.utc)
-                    if earliest_dt is None or dt < earliest_dt:
-                        earliest_dt = dt
-                except ValueError:
-                    continue
+                earliest_dt: datetime | None = None
+                for entry in entries:
+                    names = set()
+                    cn = str(entry.get("common_name") or "").strip().lower()
+                    if cn:
+                        names.add(cn)
+                    for line in str(entry.get("name_value") or "").splitlines():
+                        line = line.strip().lower()
+                        if line:
+                            names.add(line)
+                    if host not in names:
+                        continue
+                    raw_ts = entry.get("entry_timestamp") or entry.get("not_before")
+                    if not raw_ts:
+                        continue
+                    try:
+                        dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+                        if dt.tzinfo is None:
+                            dt = dt.replace(tzinfo=timezone.utc)
+                        if earliest_dt is None or dt < earliest_dt:
+                            earliest_dt = dt
+                    except ValueError:
+                        continue
 
-            if earliest_dt is None:
-                res = {
-                    "source": "crtsh",
-                    "status": "MISS",
-                    "first_seen": None,
-                    "age_days": None,
-                    "recent_under_14d": False,
-                    "detail": "No exact-hostname certificates found in crt.sh",
-                }
-            else:
-                age_days = (datetime.now(timezone.utc) - earliest_dt).total_seconds() / 86400.0
-                recent = age_days < 14.0
-                res = {
-                    "source": "crtsh",
-                    "status": "HIT",
-                    "first_seen": earliest_dt.isoformat(),
-                    "age_days": round(age_days, 2),
-                    "recent_under_14d": recent,
-                    "detail": f"First certificate seen {age_days:.1f} days ago ({earliest_dt.date()})",
-                }
+                if earliest_dt is not None:
+                    age_days = (datetime.now(timezone.utc) - earliest_dt).total_seconds() / 86400.0
+                    res = {
+                        "source": "crtsh",
+                        "provider": "crt.sh",
+                        "status": "HIT",
+                        "first_seen": earliest_dt.isoformat(),
+                        "age_days": round(age_days, 2),
+                        "recent_under_14d": age_days < 14.0,
+                        "detail": f"First certificate seen {age_days:.1f} days ago ({earliest_dt.date()})",
+                    }
+                    self._crtsh_cache[host] = {**res, "_ts": time.time()}
+                    self._save_json_cache("crtsh_hosts.json", self._crtsh_cache)
+                    return res
+                break
+            except Exception as exc:
+                last_err = str(exc)
 
-            self._crtsh_cache[host] = {**res, "_ts": time.time()}
+        # Live Fallback #1: CertSpotter CT API
+        cs_res = self._check_certspotter(host)
+        if cs_res is not None:
+            self._crtsh_cache[host] = {**cs_res, "_ts": time.time()}
             self._save_json_cache("crtsh_hosts.json", self._crtsh_cache)
-            return res
-        except Exception as exc:
-            return {
-                "source": "crtsh",
-                "status": "UNKNOWN",
-                "first_seen": None,
-                "age_days": None,
-                "recent_under_14d": False,
-                "detail": f"crt.sh query failed: {exc}",
-            }
+            return cs_res
+
+        # Live Fallback #2: Official ICANN RDAP registration date
+        rdap_res = self._check_rdap_registration(host)
+        if rdap_res is not None:
+            self._crtsh_cache[host] = {**rdap_res, "_ts": time.time()}
+            self._save_json_cache("crtsh_hosts.json", self._crtsh_cache)
+            return rdap_res
+
+        return {
+            "source": "crtsh",
+            "status": "UNKNOWN",
+            "first_seen": None,
+            "age_days": None,
+            "recent_under_14d": False,
+            "detail": f"CT/RDAP lookup unavailable (crt.sh: {last_err or 'no match'})",
+        }
 
     # ------------------------------------------------------------------
     # Unified Enrichment Helper

@@ -113,9 +113,14 @@ def extract_web_indicator(event: dict[str, Any]) -> dict[str, Any]:
         enc = quote(tok, safe="/").lower()
         if enc != tok:
             rule_patterns.append(enc)
+        enc_all = quote(tok, safe="").lower()
+        if enc_all != tok:
+            rule_patterns.append(enc_all)
         enc_keep_quotes = quote(tok, safe="/'=").lower()
         if enc_keep_quotes != tok:
             rule_patterns.append(enc_keep_quotes)
+        if tok == "../":
+            rule_patterns.extend(["%2e%2e/", "%2e%2e%2f", "..%2f"])
 
     return {
         "method": method,
